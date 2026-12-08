@@ -31,7 +31,33 @@
     END FOR
 
     RETURN best_solution
-END</pre></section></div><button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo2" data-title="Particle Swarm Optimization"><div class="algo-hero"><div>ALGORITHM 02 · OPTIMIZATION</div><h1>Particle Swarm Optimization</h1><p>A swarm-intelligence method inspired by coordinated movement in nature. Each particle represents a candidate solution with a position, velocity, and fitness. Particles move using their own best-known position and the swarm’s best-known position.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>A swarm-intelligence method inspired by coordinated movement in nature. Each particle represents a candidate solution with a position, velocity, and fitness. Particles move using their own best-known position and the swarm’s best-known position.</p><h3>Advantages</h3><ul><li>Simple to implement and often converges quickly.</li><li>Effective for nonlinear, continuous, and multidimensional problems.</li><li>Uses relatively few algorithmic operators.</li></ul><h3>Limitations</h3><ul><li>May converge prematurely to a local optimum.</li><li>Exploration can weaken as the swarm converges.</li><li>Performance depends on parameter tuning.</li><li>Less suitable for discrete problems without adaptation.</li></ul><h3>Applications</h3><ul><li>Medical diagnosis and health analytics.</li><li>Wildlife monitoring and environmental modeling.</li><li>Flood prediction, control, and routing.</li><li>Industrial defect prediction and microgrid optimization.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>BEGIN
+END</pre></section></div>
+<h3>1. Population Update</h3>
+
+<p>
+P<sub>t+1</sub> = Mutation(Crossover(Selection(P<sub>t</sub>)))
+</p>
+
+<h3>2. Best Solution</h3>
+
+<div style="display:flex; align-items:center; gap:10px; margin:20px 0;">
+
+    X<sup>*</sup> = arg max f(X) ; X ∈ P
+
+
+</div>
+
+<h3>Where:</h3>
+<ul>
+<li>P = Population</li>
+<li>t = Generation</li>
+<li>f(X) = Fitness function</li>
+<li>X* = Best solution</li>
+<li>Selection = Parent selection</li>
+<li>Crossover = Combining parents</li>
+<li>Mutation = Random changes</li>
+</ul>
+<button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo2" data-title="Particle Swarm Optimization"><div class="algo-hero"><div>ALGORITHM 02 · OPTIMIZATION</div><h1>Particle Swarm Optimization</h1><p>A swarm-intelligence method inspired by coordinated movement in nature. Each particle represents a candidate solution with a position, velocity, and fitness. Particles move using their own best-known position and the swarm’s best-known position.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>A swarm-intelligence method inspired by coordinated movement in nature. Each particle represents a candidate solution with a position, velocity, and fitness. Particles move using their own best-known position and the swarm’s best-known position.</p><h3>Advantages</h3><ul><li>Simple to implement and often converges quickly.</li><li>Effective for nonlinear, continuous, and multidimensional problems.</li><li>Uses relatively few algorithmic operators.</li></ul><h3>Limitations</h3><ul><li>May converge prematurely to a local optimum.</li><li>Exploration can weaken as the swarm converges.</li><li>Performance depends on parameter tuning.</li><li>Less suitable for discrete problems without adaptation.</li></ul><h3>Applications</h3><ul><li>Medical diagnosis and health analytics.</li><li>Wildlife monitoring and environmental modeling.</li><li>Flood prediction, control, and routing.</li><li>Industrial defect prediction and microgrid optimization.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>BEGIN
     INPUT: swarm size, maximum iterations, c1, c2, inertia weight
     OUTPUT: best solution
 
@@ -59,7 +85,43 @@ END</pre></section></div><button class="home-back" onclick="showHome()">← Back
     END FOR
 
     RETURN global_best
-END</pre></section></div><button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo3" data-title="Ant Colony Optimization"><div class="algo-hero"><div>ALGORITHM 03 · OPTIMIZATION</div><h1>Ant Colony Optimization</h1><p>A nature-inspired metaheuristic modeled on ants finding paths through pheromone trails. Artificial ants construct candidate solutions; good routes receive stronger pheromone reinforcement, while evaporation reduces the influence of older trails.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>A nature-inspired metaheuristic modeled on ants finding paths through pheromone trails. Artificial ants construct candidate solutions; good routes receive stronger pheromone reinforcement, while evaporation reduces the influence of older trails.</p><h3>Advantages</h3><ul><li>Works well for combinatorial and path-finding problems.</li><li>Adaptive and flexible.</li><li>Can balance exploration and exploitation through pheromone updates.</li><li>Useful in changing or dynamic environments.</li></ul><h3>Limitations</h3><ul><li>May be slow for large search spaces.</li><li>Pheromone and parameter tuning can be challenging.</li><li>May stagnate around a suboptimal route.</li><li>Optimal solutions are not guaranteed.</li></ul><h3>Applications</h3><ul><li>Shortest-path and routing problems.</li><li>Network routing.</li><li>Scheduling.</li><li>Traveling Salesman Problem (TSP).</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>BEGIN
+END</pre></section></div>
+<h3>1. Velocity Update</h3>
+
+<p>
+v<sub>i</sub><sup>t+1</sup> =
+w v<sub>i</sub><sup>t</sup> +
+c<sub>1</sub>r<sub>1</sub>(p<sub>i</sub> − x<sub>i</sub><sup>t</sup>) +
+c<sub>2</sub>r<sub>2</sub>(g − x<sub>i</sub><sup>t</sup>)
+</p>
+
+<h3>2. Position Update</h3>
+
+<p>
+x<sub>i</sub><sup>t+1</sup> =
+x<sub>i</sub><sup>t</sup> + v<sub>i</sub><sup>t+1</sup>
+</p>
+
+<h3>3. Global Best</h3>
+
+<p>
+g = arg max f(x<sub>i</sub>)
+</p>
+<p>    </p>
+<h3>Where:</h3>
+<ul>
+<li>v = Velocity</li>
+<li>x = Position</li>
+<li>w = Inertia weight</li>
+<li>c₁ = Cognitive coefficient</li>
+<li>c₂ = Social coefficient</li>
+<li>r₁, r₂ = Random values between 0 and 1</li>
+<li>p = Personal best</li>
+<li>g = Global best</li>
+<li>t = Iteration</li>
+<li>f(x) = Fitness function</li>
+</ul>
+<button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo3" data-title="Ant Colony Optimization"><div class="algo-hero"><div>ALGORITHM 03 · OPTIMIZATION</div><h1>Ant Colony Optimization</h1><p>A nature-inspired metaheuristic modeled on ants finding paths through pheromone trails. Artificial ants construct candidate solutions; good routes receive stronger pheromone reinforcement, while evaporation reduces the influence of older trails.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>A nature-inspired metaheuristic modeled on ants finding paths through pheromone trails. Artificial ants construct candidate solutions; good routes receive stronger pheromone reinforcement, while evaporation reduces the influence of older trails.</p><h3>Advantages</h3><ul><li>Works well for combinatorial and path-finding problems.</li><li>Adaptive and flexible.</li><li>Can balance exploration and exploitation through pheromone updates.</li><li>Useful in changing or dynamic environments.</li></ul><h3>Limitations</h3><ul><li>May be slow for large search spaces.</li><li>Pheromone and parameter tuning can be challenging.</li><li>May stagnate around a suboptimal route.</li><li>Optimal solutions are not guaranteed.</li></ul><h3>Applications</h3><ul><li>Shortest-path and routing problems.</li><li>Network routing.</li><li>Scheduling.</li><li>Traveling Salesman Problem (TSP).</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>BEGIN
     Initialize pheromone trails on all paths
     Set best_solution = none
 
@@ -138,26 +200,99 @@ P<sub>ij</sub> =
     END WHILE
 
     RETURN best_solution
-END</pre></section></div><button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo5" data-title="Grey Wolf Optimizer"><div class="algo-hero"><div>ALGORITHM 05 · OPTIMIZATION</div><h1>Grey Wolf Optimizer</h1><p>A nature-inspired optimization method based on grey-wolf hunting behavior and pack hierarchy. Candidate solutions are ranked as alpha, beta, and delta wolves; the remaining wolves update their positions using guidance from these leaders, balancing exploration and exploitation.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>A nature-inspired optimization method based on grey-wolf hunting behavior and pack hierarchy. Candidate solutions are ranked as alpha, beta, and delta wolves; the remaining wolves update their positions using guidance from these leaders, balancing exploration and exploitation.</p><h3>Advantages</h3><ul><li>Straightforward and relatively easy to implement.</li><li>Balances exploration and exploitation.</li><li>Uses few main parameters.</li><li>Effective on many complex optimization tasks.</li></ul><h3>Limitations</h3><ul><li>Can become trapped in local optima.</li><li>Performance depends on population size and iterations.</li><li>May converge slowly on some problems.</li><li>Randomness can produce varying outcomes.</li></ul><h3>Applications</h3><ul><li>Machine learning parameter optimization.</li><li>Engineering design optimization.</li><li>Scheduling and resource allocation.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>BEGIN
-    Initialize grey wolf population
-    Evaluate fitness of each wolf
-    Identify Alpha (best), Beta (second best), and Delta (third best)
+END</pre></section></div>
+<h3>1. Levy Flight</h3>
 
-    WHILE termination condition is not met DO
-        FOR each wolf X DO
-            Calculate coefficient vectors A and C
-            Estimate distance from Alpha, Beta, and Delta
-            Calculate candidate positions guided by Alpha, Beta, Delta
-            Update X using the average of the three candidate positions
-        END FOR
+<p>
+x<sub>i</sub><sup>t+1</sup> =
+x<sub>i</sub><sup>t</sup> + αL(λ)
+</p>
 
-        Evaluate fitness of all wolves
-        Update Alpha, Beta, and Delta
-        Decrease control parameter a gradually
-    END WHILE
+<h3>2. Nest Replacement</h3>
 
-    RETURN Alpha position
-END</pre></section></div><button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo6" data-title="Parallel Cellular Algorithm"><div class="algo-hero"><div>ALGORITHM 06 · OPTIMIZATION</div><h1>Parallel Cellular Algorithm</h1><p>A parallel, cellular approach in which a problem is represented by many cells or processing units. Each cell holds a candidate/state and updates using local neighborhood information; many cells can update simultaneously and exchange information with neighbors.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>A parallel, cellular approach in which a problem is represented by many cells or processing units. Each cell holds a candidate/state and updates using local neighborhood information; many cells can update simultaneously and exchange information with neighbors.</p><h3>Advantages</h3><ul><li>Highly parallel and potentially fast.</li><li>Scales to large problems when suitable hardware is available.</li><li>Local interactions can make the system modular.</li><li>Can model complex biological or spatial systems.</li></ul><h3>Limitations</h3><ul><li>Designing parallel update rules can be difficult.</li><li>May require substantial computational resources.</li><li>Communication between cells can add overhead.</li><li>Results depend strongly on the chosen rules and neighborhood.</li></ul><h3>Applications</h3><ul><li>Image processing and pattern recognition.</li><li>Artificial-life and cellular-automata simulation.</li><li>Disease and biological modeling.</li><li>Parallel computing and optimization.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>BEGIN
+x<sub>i</sub> =
+
+
+<div style="display:inline-flex; flex-direction:column; text-align:center;">
+    <div style="padding:8px 15px; border-bottom:2px solid currentColor;">
+        f(x<sub>new</sub>) &lt; f(x<sub>i</sub>)
+    </div>
+    <div style="padding:8px 15px;">
+        x<sub>new</sub>
+    </div>
+</div>
+<h3>3. Abandonment</h3>
+
+<p>
+n<sub>abandoned</sub> = p<sub>a</sub> × n
+</p>
+
+<h3>Where:</h3>
+<ul>
+<li>x = Nest solution</li>
+<li>t = Iteration</li>
+<li>α = Step size</li>
+<li>L(λ) = Levy flight step</li>
+<li>f(x) = Fitness function</li>
+<li>p<sub>a</sub> = Abandonment probability</li>
+<li>n = Total nests</li>
+</ul>
+<button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo5" data-title="Grey Wolf Optimizer"><div class="algo-hero"><div>ALGORITHM 05 · OPTIMIZATION</div><h1>Grey Wolf Optimizer</h1><p>A nature-inspired optimization method based on grey-wolf hunting behavior and pack hierarchy. Candidate solutions are ranked as alpha, beta, and delta wolves; the remaining wolves update their positions using guidance from these leaders, balancing exploration and exploitation.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>A nature-inspired optimization method based on grey-wolf hunting behavior and pack hierarchy. Candidate solutions are ranked as alpha, beta, and delta wolves; the remaining wolves update their positions using guidance from these leaders, balancing exploration and exploitation.</p><h3>Advantages</h3><ul><li>Straightforward and relatively easy to implement.</li><li>Balances exploration and exploitation.</li><li>Uses few main parameters.</li><li>Effective on many complex optimization tasks.</li></ul><h3>Limitations</h3><ul><li>Can become trapped in local optima.</li><li>Performance depends on population size and iterations.</li><li>May converge slowly on some problems.</li><li>Randomness can produce varying outcomes.</li></ul><h3>Applications</h3><ul><li>Machine learning parameter optimization.</li><li>Engineering design optimization.</li><li>Scheduling and resource allocation.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>BEGIN
+1. Initialize the population of wolves randomly.
+
+2. Evaluate the fitness of each wolf.
+
+3. Identify:
+   Alpha (α) = Best wolf
+   Beta (β)  = Second-best wolf
+   Delta (δ) = Third-best wolf
+
+4. WHILE (maximum iterations not reached) DO:
+
+       Update parameter a from 2 to 0
+
+       FOR EACH wolf in population DO:
+
+           Calculate distance from α, β, and δ wolves.
+           Update position based on α, β, and δ wolves.
+
+           Calculate the average of the 3 positions.
+           Update current wolf's position.
+
+       END FOR
+
+       Evaluate fitness of all wolves.
+       Update α, β, δ wolves.
+
+   END WHILE
+
+5. Return α-wolf as the optimal solution.
+
+END</pre></section></div>
+<h3>1. Core Position Update</h3>
+
+<div style="display:flex; align-items:center; gap:10px; margin:20px 0;">
+    X(t+1) =
+
+    <div style="display:inline-flex; flex-direction:column; text-align:center;">
+        <div style="padding:8px 20px; border-bottom:2px solid currentColor;">
+            X<sub>1</sub> + X<sub>2</sub> + X<sub>3</sub>
+        </div>
+        <div style="padding:8px 20px;">
+            3
+        </div>
+    </div>
+</div>
+
+<h3>Where:</h3>
+
+<ul>
+<li>X(t+1) = Updated wolf position</li>
+<li>X<sub>1</sub> = Position guided by Alpha wolf</li>
+<li>X<sub>2</sub> = Position guided by Beta wolf</li>
+<li>X<sub>3</sub> = Position guided by Delta wolf</li>
+</ul>
+<button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo6" data-title="Parallel Cellular Algorithm"><div class="algo-hero"><div>ALGORITHM 06 · OPTIMIZATION</div><h1>Parallel Cellular Algorithm</h1><p>A parallel, cellular approach in which a problem is represented by many cells or processing units. Each cell holds a candidate/state and updates using local neighborhood information; many cells can update simultaneously and exchange information with neighbors.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>A parallel, cellular approach in which a problem is represented by many cells or processing units. Each cell holds a candidate/state and updates using local neighborhood information; many cells can update simultaneously and exchange information with neighbors.</p><h3>Advantages</h3><ul><li>Highly parallel and potentially fast.</li><li>Scales to large problems when suitable hardware is available.</li><li>Local interactions can make the system modular.</li><li>Can model complex biological or spatial systems.</li></ul><h3>Limitations</h3><ul><li>Designing parallel update rules can be difficult.</li><li>May require substantial computational resources.</li><li>Communication between cells can add overhead.</li><li>Results depend strongly on the chosen rules and neighborhood.</li></ul><h3>Applications</h3><ul><li>Image processing and pattern recognition.</li><li>Artificial-life and cellular-automata simulation.</li><li>Disease and biological modeling.</li><li>Parallel computing and optimization.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>BEGIN
     Initialize cells and assign a candidate solution to each cell
     Evaluate fitness of all cells
 
@@ -177,23 +312,63 @@ END</pre></section></div><button class="home-back" onclick="showHome()">← Back
     END FOR
 
     RETURN best solution
-END</pre></section></div><button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo7" data-title="Gene Expression Algorithm"><div class="algo-hero"><div>ALGORITHM 07 · OPTIMIZATION</div><h1>Gene Expression Algorithm</h1><p>An evolutionary optimization approach inspired by gene expression in living organisms. Candidate solutions are encoded in genetic material and decoded into expressed solutions; selection, mutation, and recombination evolve the population toward better fitness. Specific implementations vary in representation and decoding.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>An evolutionary optimization approach inspired by gene expression in living organisms. Candidate solutions are encoded in genetic material and decoded into expressed solutions; selection, mutation, and recombination evolve the population toward better fitness. Specific implementations vary in representation and decoding.</p><h3>Advantages</h3><ul><li>Can handle complex optimization problems.</li><li>May explore a broad solution space effectively.</li><li>Can support symbolic or mathematical expressions.</li><li>Flexible and adaptable to different representations.</li></ul><h3>Limitations</h3><ul><li>Can require substantial computational time.</li><li>Performance depends on representation and parameter choices.</li><li>May generate unnecessarily complex candidates.</li><li>Does not guarantee an optimal solution.</li></ul><h3>Applications</h3><ul><li>Machine learning and model discovery.</li><li>Regression and prediction.</li><li>Feature selection.</li><li>Engineering optimization and data mining.</li><li>Classification.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>BEGIN
-    Initialize population of encoded individuals
-    Evaluate fitness of expressed solutions
-    Set best_solution = best individual
+END</pre></section></div>
+<h3>1. Core Cell Update</h3>
 
-    FOR generation = 1 TO MAX_GENERATIONS DO
-        FOR each individual in population DO
-            Express genotype to obtain phenotype / solution
-            Evaluate fitness of the expressed solution
-        END FOR
+<p>
+X<sub>i</sub><sup>t+1</sup> =
+F(X<sub>i</sub><sup>t</sup>, N<sub>i</sub><sup>t</sup>)
+</p>
 
-        Select individuals for reproduction
-        Apply genetic operators to create offspring
-        (crossover and mutation according to their rates)
-        Form the next population from selected individuals / offspring
+<h3>Where:</h3>
+
+<ul>
+<li>X<sub>i</sub><sup>t+1</sup> = Updated solution of cell i</li>
+<li>X<sub>i</sub><sup>t</sup> = Current solution of cell i</li>
+<li>N<sub>i</sub><sup>t</sup> = Neighborhood of cell i at iteration t</li>
+<li>F = Cell update / reproduction rule</li>
+<li>t = Current iteration</li>
+<li>i = Cell index</li>
+</ul>
+<button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo7" data-title="Gene Expression Algorithm"><div class="algo-hero"><div>ALGORITHM 07 · OPTIMIZATION</div><h1>Gene Expression Algorithm</h1><p>An evolutionary optimization approach inspired by gene expression in living organisms. Candidate solutions are encoded in genetic material and decoded into expressed solutions; selection, mutation, and recombination evolve the population toward better fitness. Specific implementations vary in representation and decoding.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>An evolutionary optimization approach inspired by gene expression in living organisms. Candidate solutions are encoded in genetic material and decoded into expressed solutions; selection, mutation, and recombination evolve the population toward better fitness. Specific implementations vary in representation and decoding.</p><h3>Advantages</h3><ul><li>Can handle complex optimization problems.</li><li>May explore a broad solution space effectively.</li><li>Can support symbolic or mathematical expressions.</li><li>Flexible and adaptable to different representations.</li></ul><h3>Limitations</h3><ul><li>Can require substantial computational time.</li><li>Performance depends on representation and parameter choices.</li><li>May generate unnecessarily complex candidates.</li><li>Does not guarantee an optimal solution.</li></ul><h3>Applications</h3><ul><li>Machine learning and model discovery.</li><li>Regression and prediction.</li><li>Feature selection.</li><li>Engineering optimization and data mining.</li><li>Classification.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>
+BEGIN
+    INPUT: population_size, crossover_rate, mutation_rate, max_generations
+
+    Initialize random population
+    Evaluate fitness of all individuals
+    Store best_solution
+
+    FOR gen = 1 TO max_generations DO
+        Select parents based on fitness
+        Generate offspring using crossover
+        Apply mutation with given probability
+        Evaluate fitness of new population
+        Replace old population with new population
         Update best_solution
     END FOR
 
     RETURN best_solution
-END</pre></section></div><button class="home-back" onclick="showHome()">← Back to algorithms</button></section></main><script>function showHome(){document.getElementById('homePage').style.display='block';document.querySelectorAll('.algo-page').forEach(s=>s.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'})}function showAlgo(n){document.getElementById('homePage').style.display='none';document.querySelectorAll('.algo-page').forEach(s=>s.classList.remove('active'));document.getElementById('algo'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show')}function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}function copyAlgorithm(btn){const text=btn.parentElement.querySelector('pre').innerText;navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy algorithm',1400)}).catch(()=>{btn.textContent='Copy failed'})}</script></body></html>
+END</pre></section></div>
+<h3>1. Mutation</h3>
+
+<div style="display:flex; justify-content:left; margin:25px 0;">
+    <div style="display:flex; align-items:left; font-size:22px;">
+        <span style="margin-right:10px;"><br>
+            x<sub>i</sub>' =
+        </span>
+
+        <span style="font-size:75px; font-weight:200; line-height:1;">{</span>
+
+        <div style="display:flex; flex-direction:column; gap:12px; font-family:serif; font-style:italic;">
+            <div>Random, &nbsp; r &lt; P<sub>m</sub></div>
+            <div>x<sub>i</sub>, &nbsp; r ≥ P<sub>m</sub></div>
+        </div>
+    </div>
+</div>
+
+<h3>2. Best Solution</h3>
+
+<div style="display:flex; align-items:center; gap:10px; margin:25px 0;">
+    X<sub>*</sub> = arg max f(X) ; X ∈ P
+</div>
+<button class="home-back" onclick="showHome()">← Back to algorithms</button></section></main><script>function showHome(){document.getElementById('homePage').style.display='block';document.querySelectorAll('.algo-page').forEach(s=>s.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'})}function showAlgo(n){document.getElementById('homePage').style.display='none';document.querySelectorAll('.algo-page').forEach(s=>s.classList.remove('active'));document.getElementById('algo'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show')}function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}function copyAlgorithm(btn){const text=btn.parentElement.querySelector('pre').innerText;navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy algorithm',1400)}).catch(()=>{btn.textContent='Copy failed'})}</script></body></html>
