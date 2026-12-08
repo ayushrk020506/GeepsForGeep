@@ -84,14 +84,25 @@ END</pre></section></div>
 <h3>1. Path Selection Probability</h3>
 
 <p>
-P<sub>ij</sub> = (τ<sub>ij</sub><sup>α</sup> × η<sub>ij</sub><sup>β</sup>) /
-Σ<sub>k</sub>(τ<sub>ik</sub><sup>α</sup> × η<sub>ik</sub><sup>β</sup>)
+P<sub>ij</sub> =
+<table style="display:inline-table; vertical-align:middle; text-align:center; border-collapse:collapse;">
+<tr>
+<td style="border-bottom:1px solid white; padding:4px;">
+τ<sub>ij</sub><sup>α</sup> η<sub>ij</sub><sup>β</sup>
+</td>
+</tr>
+<tr>
+<td style="padding:4px;">
+Σ<sub>k</sub> τ<sub>ik</sub><sup>α</sup> η<sub>ik</sub><sup>β</sup>
+</td>
+</tr>
+</table>
 </p>
 
 <h3>2. Pheromone Update</h3>
 
 <p>
-τ<sub>ij</sub> = (1 − ρ) × τ<sub>ij</sub> + Δτ<sub>ij</sub>
+τ<sub>ij</sub> = (1 − ρ)τ<sub>ij</sub> + Δτ<sub>ij</sub>
 </p>
 
 <h3>Where:</h3>
