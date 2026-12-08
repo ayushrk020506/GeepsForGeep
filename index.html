@@ -371,4 +371,16 @@ END</pre></section></div>
 <div style="display:flex; align-items:center; gap:10px; margin:25px 0;">
     X<sub>*</sub> = arg max f(X) ; X ∈ P
 </div>
+
+<h3>Where:</h3>
+
+<ul>
+    <li>x<sub>i</sub> = Original gene</li>
+    <li>x<sub>i</sub>' = Mutated gene</li>
+    <li>r = Random number between 0 and 1</li>
+    <li>P<sub>m</sub> = Mutation probability</li>
+    <li>X* = Best solution</li>
+    <li>f(X) = Fitness function</li>
+    <li>P = Population</li>
+</ul>
 <button class="home-back" onclick="showHome()">← Back to algorithms</button></section></main><script>function showHome(){document.getElementById('homePage').style.display='block';document.querySelectorAll('.algo-page').forEach(s=>s.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'})}function showAlgo(n){document.getElementById('homePage').style.display='none';document.querySelectorAll('.algo-page').forEach(s=>s.classList.remove('active'));document.getElementById('algo'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show')}function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}function copyAlgorithm(btn){const text=btn.parentElement.querySelector('pre').innerText;navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy algorithm',1400)}).catch(()=>{btn.textContent='Copy failed'})}</script></body></html>
