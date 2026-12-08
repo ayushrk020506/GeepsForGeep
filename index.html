@@ -81,27 +81,25 @@ END</pre></section></div><button class="home-back" onclick="showHome()">← Back
 
     RETURN best_solution
 END</pre></section></div>
+<div style="margin-top:25px;">
+
 <h3>1. Path Selection Probability</h3>
 
-<p>
+<div style="display:flex; align-items:center; gap:10px; margin:20px 0;">
 P<sub>ij</sub> =
-<table style="display:inline-table; vertical-align:middle; text-align:center; border-collapse:collapse;">
-<tr>
-<td style="border-bottom:1px solid white; padding:4px;">
+<div style="display:inline-flex; flex-direction:column; text-align:center;">
+<div style="padding:8px 12px; border-bottom:2px solid currentColor;">
 τ<sub>ij</sub><sup>α</sup> η<sub>ij</sub><sup>β</sup>
-</td>
-</tr>
-<tr>
-<td style="padding:4px;">
+</div>
+<div style="padding:8px 12px;">
 Σ<sub>k</sub> τ<sub>ik</sub><sup>α</sup> η<sub>ik</sub><sup>β</sup>
-</td>
-</tr>
-</table>
-</p>
+</div>
+</div>
+</div>
 
 <h3>2. Pheromone Update</h3>
 
-<p>
+<p style="font-size:20px;">
 τ<sub>ij</sub> = (1 − ρ)τ<sub>ij</sub> + Δτ<sub>ij</sub>
 </p>
 
@@ -117,17 +115,7 @@ P<sub>ij</sub> =
 <li>P = Path selection probability</li>
 </ul>
 
-<h3>Where:</h3>
-
-<ul>
-<li>τ = Pheromone strength</li>
-<li>η = Heuristic desirability</li>
-<li>α = Pheromone importance</li>
-<li>β = Heuristic importance</li>
-<li>ρ = Evaporation rate</li>
-<li>Δτ = Pheromone deposited</li>
-<li>P = Path selection probability</li>
-</ul>
+</div>
     <button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo4" data-title="Cuckoo Search"><div class="algo-hero"><div>ALGORITHM 04 · OPTIMIZATION</div><h1>Cuckoo Search</h1><p>A nature-inspired optimization method based on brood-parasitic cuckoo birds. Candidate solutions are treated as nests; new candidates are generated, often using Lévy-flight steps, and better solutions replace weaker nests. Some nests are abandoned and replaced to maintain diversity.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>A nature-inspired optimization method based on brood-parasitic cuckoo birds. Candidate solutions are treated as nests; new candidates are generated, often using Lévy-flight steps, and better solutions replace weaker nests. Some nests are abandoned and replaced to maintain diversity.</p><h3>Advantages</h3><ul><li>Simple to implement with few core parameters.</li><li>Strong global-search capability.</li><li>Can help escape local optima.</li></ul><h3>Limitations</h3><ul><li>May be computationally expensive for complex problems.</li><li>Results depend on parameter settings and evaluation budget.</li><li>Randomness can lead to variable results.</li></ul><h3>Applications</h3><ul><li>Machine learning and parameter tuning.</li><li>Image processing.</li><li>Engineering optimization.</li><li>Robotics and path planning.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>BEGIN
     Initialize a set of nests with random solutions
     Evaluate all nests
