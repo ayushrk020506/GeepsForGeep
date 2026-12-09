@@ -338,23 +338,30 @@ F(X<sub>i</sub><sup>t</sup>, N<sub>i</sub><sup>t</sup>)
 <li>i = Cell index</li>
 </ul>
 <button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo7" data-title="Gene Expression Algorithm"><div class="algo-hero"><div>ALGORITHM 07 · OPTIMIZATION</div><h1>Gene Expression Algorithm</h1><p>An evolutionary optimization approach inspired by gene expression in living organisms. Candidate solutions are encoded in genetic material and decoded into expressed solutions; selection, mutation, and recombination evolve the population toward better fitness. Specific implementations vary in representation and decoding.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>An evolutionary optimization approach inspired by gene expression in living organisms. Candidate solutions are encoded in genetic material and decoded into expressed solutions; selection, mutation, and recombination evolve the population toward better fitness. Specific implementations vary in representation and decoding.</p><h3>Advantages</h3><ul><li>Can handle complex optimization problems.</li><li>May explore a broad solution space effectively.</li><li>Can support symbolic or mathematical expressions.</li><li>Flexible and adaptable to different representations.</li></ul><h3>Limitations</h3><ul><li>Can require substantial computational time.</li><li>Performance depends on representation and parameter choices.</li><li>May generate unnecessarily complex candidates.</li><li>Does not guarantee an optimal solution.</li></ul><h3>Applications</h3><ul><li>Machine learning and model discovery.</li><li>Regression and prediction.</li><li>Feature selection.</li><li>Engineering optimization and data mining.</li><li>Classification.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>
-BEGIN
-    INPUT: population_size, crossover_rate, mutation_rate, max_generations
+    Define objective function
+    Set number_of_cells, grid_size, neighborhood, max_iterations
 
-    Initialize random population
-    Evaluate fitness of all individuals
-    Store best_solution
-
-    FOR gen = 1 TO max_generations DO
-        Select parents based on fitness
-        Generate offspring using crossover
-        Apply mutation with given probability
-        Evaluate fitness of new population
-        Replace old population with new population
-        Update best_solution
+    FOR i = 1 TO number_of_cells DO
+        Initialize random cell[i]
+        Evaluate fitness[i]
     END FOR
 
-    RETURN best_solution
+    FOR iter = 1 TO max_iterations DO
+        FOR i = 1 TO number_of_cells DO
+            Get neighboring cells
+            Select best candidate from neighbors
+            Update cell[i] based on neighbors
+            Evaluate fitness[i]
+        END FOR
+
+        Store best_solution
+
+        IF convergence criteria met THEN
+            BREAK
+        END IF
+    END FOR
+
+    PRINT best_solution
 END</pre></section></div>
 <h3>1. Mutation</h3>
 
