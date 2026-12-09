@@ -300,44 +300,6 @@ END</pre></section></div>
 <li>X<sub>3</sub> = Position guided by Delta wolf</li>
 </ul>
 <button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo6" data-title="Parallel Cellular Algorithm"><div class="algo-hero"><div>ALGORITHM 06 · OPTIMIZATION</div><h1>Parallel Cellular Algorithm</h1><p>A parallel, cellular approach in which a problem is represented by many cells or processing units. Each cell holds a candidate/state and updates using local neighborhood information; many cells can update simultaneously and exchange information with neighbors.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>A parallel, cellular approach in which a problem is represented by many cells or processing units. Each cell holds a candidate/state and updates using local neighborhood information; many cells can update simultaneously and exchange information with neighbors.</p><h3>Advantages</h3><ul><li>Highly parallel and potentially fast.</li><li>Scales to large problems when suitable hardware is available.</li><li>Local interactions can make the system modular.</li><li>Can model complex biological or spatial systems.</li></ul><h3>Limitations</h3><ul><li>Designing parallel update rules can be difficult.</li><li>May require substantial computational resources.</li><li>Communication between cells can add overhead.</li><li>Results depend strongly on the chosen rules and neighborhood.</li></ul><h3>Applications</h3><ul><li>Image processing and pattern recognition.</li><li>Artificial-life and cellular-automata simulation.</li><li>Disease and biological modeling.</li><li>Parallel computing and optimization.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>BEGIN
-    Initialize cells and assign a candidate solution to each cell
-    Evaluate fitness of all cells
-
-    FOR iteration = 1 TO MAX_ITERATIONS DO
-        FOR each cell i in parallel DO
-            Identify the neighborhood of cell i
-            Select the best candidate from cell i and its neighbors
-            Apply the update / reproduction rule to obtain new_solution
-            Evaluate new_solution
-            Update cell i with the new candidate
-        END FOR
-
-        Identify the best solution in the population
-        IF stopping condition is satisfied THEN
-            BREAK
-        END IF
-    END FOR
-
-    RETURN best solution
-END</pre></section></div>
-<h3>1. Core Cell Update</h3>
-
-<p>
-X<sub>i</sub><sup>t+1</sup> =
-F(X<sub>i</sub><sup>t</sup>, N<sub>i</sub><sup>t</sup>)
-</p>
-
-<h3>Where:</h3>
-
-<ul>
-<li>X<sub>i</sub><sup>t+1</sup> = Updated solution of cell i</li>
-<li>X<sub>i</sub><sup>t</sup> = Current solution of cell i</li>
-<li>N<sub>i</sub><sup>t</sup> = Neighborhood of cell i at iteration t</li>
-<li>F = Cell update / reproduction rule</li>
-<li>t = Current iteration</li>
-<li>i = Cell index</li>
-</ul>
-<button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo7" data-title="Gene Expression Algorithm"><div class="algo-hero"><div>ALGORITHM 07 · OPTIMIZATION</div><h1>Gene Expression Algorithm</h1><p>An evolutionary optimization approach inspired by gene expression in living organisms. Candidate solutions are encoded in genetic material and decoded into expressed solutions; selection, mutation, and recombination evolve the population toward better fitness. Specific implementations vary in representation and decoding.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>An evolutionary optimization approach inspired by gene expression in living organisms. Candidate solutions are encoded in genetic material and decoded into expressed solutions; selection, mutation, and recombination evolve the population toward better fitness. Specific implementations vary in representation and decoding.</p><h3>Advantages</h3><ul><li>Can handle complex optimization problems.</li><li>May explore a broad solution space effectively.</li><li>Can support symbolic or mathematical expressions.</li><li>Flexible and adaptable to different representations.</li></ul><h3>Limitations</h3><ul><li>Can require substantial computational time.</li><li>Performance depends on representation and parameter choices.</li><li>May generate unnecessarily complex candidates.</li><li>Does not guarantee an optimal solution.</li></ul><h3>Applications</h3><ul><li>Machine learning and model discovery.</li><li>Regression and prediction.</li><li>Feature selection.</li><li>Engineering optimization and data mining.</li><li>Classification.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>
     Define objective function
     Set number_of_cells, grid_size, neighborhood, max_iterations
 
@@ -359,6 +321,54 @@ F(X<sub>i</sub><sup>t</sup>, N<sub>i</sub><sup>t</sup>)
         IF convergence criteria met THEN
             BREAK
         END IF
+    END FOR
+
+    PRINT best_solution
+END</pre></section></div>
+<h3>1. Core Cell Update</h3>
+
+<p>
+X<sub>i</sub><sup>t+1</sup> =
+F(X<sub>i</sub><sup>t</sup>, N<sub>i</sub><sup>t</sup>)
+</p>
+
+<h3>Where:</h3>
+
+<ul>
+<li>X<sub>i</sub><sup>t+1</sup> = Updated solution of cell i</li>
+<li>X<sub>i</sub><sup>t</sup> = Current solution of cell i</li>
+<li>N<sub>i</sub><sup>t</sup> = Neighborhood of cell i at iteration t</li>
+<li>F = Cell update / reproduction rule</li>
+<li>t = Current iteration</li>
+<li>i = Cell index</li>
+</ul>
+<button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo7" data-title="Gene Expression Algorithm"><div class="algo-hero"><div>ALGORITHM 07 · OPTIMIZATION</div><h1>Gene Expression Algorithm</h1><p>An evolutionary optimization approach inspired by gene expression in living organisms. Candidate solutions are encoded in genetic material and decoded into expressed solutions; selection, mutation, and recombination evolve the population toward better fitness. Specific implementations vary in representation and decoding.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>An evolutionary optimization approach inspired by gene expression in living organisms. Candidate solutions are encoded in genetic material and decoded into expressed solutions; selection, mutation, and recombination evolve the population toward better fitness. Specific implementations vary in representation and decoding.</p><h3>Advantages</h3><ul><li>Can handle complex optimization problems.</li><li>May explore a broad solution space effectively.</li><li>Can support symbolic or mathematical expressions.</li><li>Flexible and adaptable to different representations.</li></ul><h3>Limitations</h3><ul><li>Can require substantial computational time.</li><li>Performance depends on representation and parameter choices.</li><li>May generate unnecessarily complex candidates.</li><li>Does not guarantee an optimal solution.</li></ul><h3>Applications</h3><ul><li>Machine learning and model discovery.</li><li>Regression and prediction.</li><li>Feature selection.</li><li>Engineering optimization and data mining.</li><li>Classification.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>
+BEGIN
+    Set population_size, mutation_rate, crossover_rate, max_generations
+
+    FOR i = 1 TO population_size DO
+        Generate random population[i]
+        Evaluate fitness[i]
+    END FOR
+
+    FOR gen = 1 TO max_generations DO
+        Select parents based on fitness
+
+        FOR i = 1 TO population_size DO
+            IF random() < crossover_rate THEN
+                Perform crossover
+            END IF
+        END FOR
+
+        FOR i = 1 TO population_size DO
+            IF random() < mutation_rate THEN
+                Perform mutation
+            END IF
+        END FOR
+
+        Update population
+        Evaluate fitness of all individuals
+        Store best_solution
     END FOR
 
     PRINT best_solution
