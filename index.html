@@ -42,7 +42,7 @@ P<sub>t+1</sub> = Mutation(Crossover(Selection(P<sub>t</sub>)))
 
 <div style="display:flex; align-items:center; gap:10px; margin:20px 0;">
 
-    X* = arg max f(X) ; X ∈ P
+    X<sup>*</sup> = arg max f(X) ; X ∈ P
 
 
 </div>
@@ -179,27 +179,29 @@ P<sub>ij</sub> =
 
 </div>
     <button class="home-back" onclick="showHome()">← Back to algorithms</button></section><section class="algo-page" id="algo4" data-title="Cuckoo Search"><div class="algo-hero"><div>ALGORITHM 04 · OPTIMIZATION</div><h1>Cuckoo Search</h1><p>A nature-inspired optimization method based on brood-parasitic cuckoo birds. Candidate solutions are treated as nests; new candidates are generated, often using Lévy-flight steps, and better solutions replace weaker nests. Some nests are abandoned and replaced to maintain diversity.</p></div><div class="page-content"><section class="overview"><h2>Overview</h2><p>A nature-inspired optimization method based on brood-parasitic cuckoo birds. Candidate solutions are treated as nests; new candidates are generated, often using Lévy-flight steps, and better solutions replace weaker nests. Some nests are abandoned and replaced to maintain diversity.</p><h3>Advantages</h3><ul><li>Simple to implement with few core parameters.</li><li>Strong global-search capability.</li><li>Can help escape local optima.</li></ul><h3>Limitations</h3><ul><li>May be computationally expensive for complex problems.</li><li>Results depend on parameter settings and evaluation budget.</li><li>Randomness can lead to variable results.</li></ul><h3>Applications</h3><ul><li>Machine learning and parameter tuning.</li><li>Image processing.</li><li>Engineering optimization.</li><li>Robotics and path planning.</li></ul></section><section class="codebox algo-code"><button class="copy" onclick="copyAlgorithm(this)" type="button">Copy algorithm</button><h2>Algorithm / Pseudocode</h2><pre>BEGIN
-    Initialize a set of nests with random solutions
-    Evaluate all nests
-    Set best_solution = best nest
+    Initialize n host nests randomly
+    Set discovery probability Pa
+    Evaluate fitness of each nest
+    Find the best nest
 
-    WHILE termination condition is not met DO
-        Choose a nest i
-        Generate a new solution by Levy flight
+    WHILE (maximum iterations not reached) DO:
+        FOR each cuckoo DO:
+            Generate a new solution using Levy Flight
+            Select a random nest j
 
-        IF new_solution is better than nest i THEN
-            Replace nest i with new_solution
-        END IF
+            IF (new solution is better than nest j) THEN
+                Replace nest j with new solution
+            END IF
+        END FOR
 
-        Select a nest at random
-        Keep the better solution between candidate and selected nest
-
-        Abandon a fraction of the worst nests
-        Build new nests at random for abandoned ones
-        Evaluate nests and update best_solution
+        Rank all nests based on fitness
+        Abandon a fraction Pa of the worst nests
+        Generate new nests to replace abandoned nests
+        Evaluate fitness of new nests
+        Update the best nest
     END WHILE
 
-    RETURN best_solution
+    RETURN the best nest
 END</pre></section></div>
 <h3>1. Levy Flight</h3>
 
@@ -210,17 +212,21 @@ x<sub>i</sub><sup>t</sup> + αL(λ)
 
 <h3>2. Nest Replacement</h3>
 
-x<sub>i</sub> =
+<div style="display:flex; align-items:center; gap:10px; margin:20px 0;">
+    x<sub>i</sub> =
 
+    <span style="font-size:75px; font-weight:200; line-height:1;">{</span>
 
-<div style="display:inline-flex; flex-direction:column; text-align:center;">
-    <div style="padding:8px 15px; border-bottom:2px solid currentColor;">
-        f(x<sub>new</sub>) &lt; f(x<sub>i</sub>)
-    </div>
-    <div style="padding:8px 15px;">
-        x<sub>new</sub>
+    <div style="display:flex; flex-direction:column; gap:12px;">
+        <div>
+            x<sub>new</sub>, &nbsp; f(x<sub>new</sub>) &lt; f(x<sub>i</sub>)
+        </div>
+        <div>
+            x<sub>i</sub>, &nbsp; otherwise
+        </div>
     </div>
 </div>
+
 <h3>3. Abandonment</h3>
 
 <p>
@@ -228,6 +234,7 @@ n<sub>abandoned</sub> = p<sub>a</sub> × n
 </p>
 
 <h3>Where:</h3>
+
 <ul>
 <li>x = Nest solution</li>
 <li>t = Iteration</li>
@@ -369,7 +376,7 @@ END</pre></section></div>
 <h3>2. Best Solution</h3>
 
 <div style="display:flex; align-items:center; gap:10px; margin:25px 0;">
-    X* = arg max f(X) ; X ∈ P
+    X<sub>*</sub> = arg max f(X) ; X ∈ P
 </div>
 
 <h3>Where:</h3>
@@ -383,4 +390,5 @@ END</pre></section></div>
     <li>f(X) = Fitness function</li>
     <li>P = Population</li>
 </ul>
+
 <button class="home-back" onclick="showHome()">← Back to algorithms</button></section></main><script>function showHome(){document.getElementById('homePage').style.display='block';document.querySelectorAll('.algo-page').forEach(s=>s.classList.remove('active'));window.scrollTo({top:0,behavior:'smooth'})}function showAlgo(n){document.getElementById('homePage').style.display='none';document.querySelectorAll('.algo-page').forEach(s=>s.classList.remove('active'));document.getElementById('algo'+n).classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}function openSidebar(){document.getElementById('sidebar').classList.add('open');document.getElementById('overlay').classList.add('show')}function closeSidebar(){document.getElementById('sidebar').classList.remove('open');document.getElementById('overlay').classList.remove('show')}function copyAlgorithm(btn){const text=btn.parentElement.querySelector('pre').innerText;navigator.clipboard.writeText(text).then(()=>{btn.textContent='Copied!';setTimeout(()=>btn.textContent='Copy algorithm',1400)}).catch(()=>{btn.textContent='Copy failed'})}</script></body></html>
